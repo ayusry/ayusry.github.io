@@ -1,2 +1,51 @@
 html { scroll-behavior: smooth; }
 .form__status { margin-top: 12px; font-size: 14px; line-height: 1.5; color: rgb(247, 184, 78); }
+
+/* --- Play badge over every video poster (added 2026-12-21) --- */
+div.video.layout-element__component--GridVideo::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  background-color: rgba(10, 10, 12, 0.55);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M0 0 12 7 0 14Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(50% + 1.5px) 50%;
+  background-size: 40% auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 4;
+  transform: scale(1);
+  transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.12s ease;
+}
+
+@media (hover: hover) {
+  div.video.layout-element__component--GridVideo:hover::after {
+    transform: scale(1.08);
+    background-color: rgba(10, 10, 12, 0.72);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  div.video.layout-element__component--GridVideo::after {
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    background-position: calc(50% + 1px) 50%;
+  }
+}
+
+/* hidden while the poster is hidden (JS class, plus a CSS-only fallback) */
+div.video.layout-element__component--GridVideo.pf-play--off::after {
+  opacity: 0;
+  visibility: hidden;
+}
+div.video.layout-element__component--GridVideo:has(> img.pf-poster[style*="display: none"])::after {
+  opacity: 0;
+  visibility: hidden;
+}
